@@ -241,8 +241,8 @@ def cabeza(titulo, descripcion, ruta, jsonld, tema="claro", imagen="og.jpg"):
 <link rel="icon" href="{url('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="{url('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{url('apple-touch-icon.png')}">
-<link rel="preload" href="{url('assets/fuentes/bodoni-moda-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{url('assets/fuentes/raleway-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{url('assets/fuentes/dm-serif-display-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{url('assets/fuentes/figtree-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{url('assets/css/fuentes.css')}">
 <link rel="stylesheet" href="{url('assets/css/sitio.css')}">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("anima");setTimeout(function(){{if(!window.gsap)document.documentElement.classList.remove("anima")}},3500)}}</script>
@@ -309,7 +309,7 @@ def pie():
  </div>
 </footer>
 <a class="barra-cta" href="{wa()}" data-cta="barra" aria-label="Agenda por WhatsApp"><span class="boton boton--oro">{ICONO['whatsapp']}Agenda por WhatsApp</span></a>
-<dialog class="caja-foto" aria-label="Foto ampliada"><form method="dialog"><button type="submit">Cerrar</button></form><img alt=""></dialog>
+<dialog class="caja-foto" aria-label="Foto ampliada"><form method="dialog"><button type="submit">Cerrar</button></form><img alt=""><div class="navega"><button type="button" data-paso="-1">Anterior</button><span class="cuenta" aria-live="polite"></span><button type="button" data-paso="1">Siguiente</button></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
@@ -337,6 +337,15 @@ def entidad():
         "currenciesAccepted": "MXN",
         "sameAs": [FACEBOOK, INSTAGRAM],
     }
+
+
+def img_trat(slug, alt, tam, prioridad=False):
+    d = INVENTARIO["ilustrativas"][slug]
+    base = url(f"assets/img/tratamientos/{slug}")
+    (w1, h1), (w2, h2) = d["chico"], d["grande"]
+    carga = 'fetchpriority="high"' if prioridad else 'loading="lazy"'
+    return (f'<img src="{base}-480.webp" srcset="{base}-480.webp {w1}w, {base}-960.webp {w2}w" sizes="{tam}" '
+            f'width="{w1}" height="{h1}" {carga} decoding="async" alt="{e(alt)}">')
 
 
 def img_galeria(g, foto, alt, tam="(max-width: 900px) 70vw, 330px"):
@@ -375,11 +384,18 @@ def pagina_inicio():
     pestanas, paneles = [], []
     for i, (c, n, intro) in enumerate(CATEGORIAS):
         pestanas.append(f'<button class="pestana" type="button" role="tab" id="tab-{c}" aria-controls="panel-{c}" aria-selected="{str(i == 0).lower()}">{e(n)}</button>')
-        filas = "".join(
-            f'<li><a class="fila" href="{url("tratamientos/" + t["slug"] + "/")}"><div><h4>{e(t["nombre"])}</h4><p>{e(t["breve"])}</p></div>'
-            f'<div class="precio">{e(t["precio"])}<small>{e(t["detalle"])}</small></div>{ICONO["flecha"]}</a></li>'
-            for t in TRATAMIENTOS if t["cat"] == c)
-        paneles.append(f'<div class="panel-categoria" role="tabpanel" id="panel-{c}" aria-labelledby="tab-{c}"><h3>{e(n)}</h3><p>{e(intro)}</p><ul class="lista-tratamientos">{filas}</ul></div>')
+        tarjetas = []
+        for t in TRATAMIENTOS:
+            if t["cat"] != c:
+                continue
+            fotos = len(INVENTARIO.get(t["galeria"] or "", []))
+            sello = f'<span class="reales">{fotos} {"trabajo real" if fotos == 1 else "trabajos reales"}</span>' if fotos else ""
+            tarjetas.append(
+                f'<li class="tarjeta"><a href="{url("tratamientos/" + t["slug"] + "/")}">'
+                f'<figure>{img_trat(t["slug"], "", "(max-width: 640px) 46vw, (max-width: 1080px) 30vw, 280px")}</figure>'
+                f'<div><h4>{e(t["nombre"])}</h4><div class="linea-precio"><strong>{e(t["precio"])}</strong><span>{e(t["detalle"])}</span></div>'
+                f'<p>{e(t["breve"])}</p>{sello}</div></a></li>')
+        paneles.append(f'<div class="panel-categoria" role="tabpanel" id="panel-{c}" aria-labelledby="tab-{c}"><h3>{e(n)}</h3><p>{e(intro)}</p><ul class="tarjetas">{"".join(tarjetas)}</ul></div>')
 
     casos = INVENTARIO["casos"]
     def caso_src(c, cual, lado):
@@ -443,7 +459,8 @@ def pagina_inicio():
   <p class="entrada suave" style="margin-top:1.2rem" data-revela>Cada tratamiento dice cuánto cuesta, con qué producto se hace y cuánto dura. Toca uno para ver todo.</p>
   <div class="pestanas" role="tablist" aria-label="Categorías de tratamientos" data-pestanas hidden>{''.join(pestanas)}</div>
   {''.join(paneles)}
-  <p style="margin-top:2.4rem"><a class="enlace-flecha" href="{url('tratamientos/')}">Ver los 23 tratamientos con precio{ICONO['flecha']}</a></p>
+  <p class="ilustrativa">Las fotos de estas tarjetas son ilustrativas. Los trabajos reales de Denysee están dentro de cada tratamiento.</p>
+  <p style="margin-top:1.6rem"><a class="enlace-flecha" href="{url('tratamientos/')}">Ver los 23 tratamientos con precio{ICONO['flecha']}</a></p>
  </div>
 </section>
 
@@ -562,25 +579,38 @@ def pagina_tratamiento(t):
     ruta = f"tratamientos/{t['slug']}/"
     cat = next(c for c in CATEGORIAS if c[0] == t["cat"])
     qa = "".join(f'<h2>{e(q)}</h2>{bloques_html(b)}' for q, b in secciones)
-    galeria = ""
     fotos = INVENTARIO.get(t["galeria"] or "", [])
     if fotos:
         partes = []
         for i, f in enumerate(fotos):
             grande = url("assets/img/" + t["galeria"] + "/" + f["id"] + "-1200.webp")
-            alt = t["nombre"] + ": antes y después, caso " + str(i + 1)
-            partes.append(f'<button type="button" data-amplia="{grande}">{img_galeria(t["galeria"], f, alt)}</button>')
-        botones = "".join(partes)
-        galeria = f"""<section class="galeria" id="galeria" aria-labelledby="titulo-galeria">
- <div class="contenedor"><h2 class="titulo-seccion" id="titulo-galeria" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.2rem">Antes y después: {len(fotos)} {"caso" if len(fotos) == 1 else "casos"} reales</h2></div>
- <div class="tira">{botones}</div>
+            alt = t["nombre"] + ": antes y después, trabajo " + str(i + 1) + " de Denysee"
+            partes.append(f'<li><button type="button" data-amplia="{grande}" data-grupo="trabajos">'
+                          f'{img_galeria(t["galeria"], f, alt, "(max-width: 640px) 46vw, (max-width: 1080px) 31vw, 290px")}</button></li>')
+        recorte = len(fotos) > 8
+        mas = (f'<button class="boton boton--linea ver-todos" type="button" data-ver-todos aria-expanded="false" aria-controls="rejilla-trabajos">'
+               f'Ver los {len(fotos)} trabajos</button>') if recorte else ""
+        galeria = f"""<section class="seccion--corta trabajos" id="trabajos" aria-labelledby="titulo-trabajos">
+ <div class="contenedor">
+  <h2 class="titulo-seccion" id="titulo-trabajos" style="font-size:clamp(1.8rem,3.4vw,2.6rem)" data-revela>Trabajos de Denysee <em>en {e(t["wa"])}</em></h2>
+  <p class="suave" style="margin-top:.8rem">{len(fotos)} {"caso real" if len(fotos) == 1 else "casos reales"}, antes y después, con su marca de agua. Toca una foto para verla grande.</p>
+  <ul class="trabajos-rejilla{' recortada' if recorte else ''}" id="rejilla-trabajos">{"".join(partes)}</ul>
+  {mas}
+ </div>
+</section>"""
+    else:
+        galeria = f"""<section class="seccion--corta" id="trabajos" style="padding-top:0">
+ <div class="contenedor"><div class="sin-trabajos">
+  <div><h2>¿Quieres ver casos reales de {e(t["wa"])}?</h2><p>Pídele a Denysee fotos de sus trabajos por WhatsApp.</p></div>
+  <a class="boton boton--marino" href="{wa(t['wa'])}" data-cta="casos-{t['slug']}">{ICONO['whatsapp']}Agenda por WhatsApp</a>
+ </div></div>
 </section>"""
     relacionados = "".join(
         f'<li><a href="{url("tratamientos/" + r["slug"] + "/")}">{e(r["nombre"])}</a> <span class="suave">{e(r["precio"])}</span></li>'
         for r in TRATAMIENTOS if r["cat"] == t["cat"] and r["slug"] != t["slug"])
     precio_html = f'<div class="cifra">{e(t["precio"])}</div><p class="detalle">{e(t["detalle"])}</p>'
     servicio = {"@type": "Service", "@id": absoluta(ruta + "#servicio"), "name": t["nombre"], "serviceType": cat[1],
-                "description": t["breve"], "provider": {"@id": absoluta("#negocio")}, "areaServed": {"@type": "City", "name": "Guadalajara"},
+                "description": t["breve"], "image": absoluta(f"assets/img/tratamientos/{t['slug']}-960.webp"), "provider": {"@id": absoluta("#negocio")}, "areaServed": {"@type": "City", "name": "Guadalajara"},
                 "url": absoluta(ruta)}
     if t["valor"]:
         oferta = {"@type": "Offer", "priceCurrency": "MXN", "url": absoluta(ruta)}
@@ -604,17 +634,18 @@ def pagina_tratamiento(t):
 <section class="cabeza-pagina">
  <div class="contenedor">
   <nav class="migas" aria-label="Migas de pan"><ol><li><a href="{url()}">Inicio</a></li><li><a href="{url('tratamientos/')}">Tratamientos</a></li><li aria-current="page">{e(t['nombre'])}</li></ol></nav>
-  <div class="cabeza-rejilla">
+  <div class="cabeza-trat">
    <div>
     <h1>{e(t['nombre'])} <em>en Guadalajara</em></h1>
     <p class="entrada">{e(t['breve'])}</p>
-   </div>
    <aside class="ficha-precio" aria-label="Precio" style="position:relative">
     {precio_html}
     <a class="boton boton--marino" href="{wa(t['wa'])}" data-cta="ficha-{t['slug']}">{ICONO['whatsapp']}Agenda por WhatsApp</a>
     <p class="apartado">Apartas tu cita con $500, que se descuentan del total.</p>
     <span data-centinela style="position:absolute;bottom:0;height:1px;width:1px"></span>
    </aside>
+   </div>
+   <figure class="foto-trat"><div class="marco">{img_trat(t['slug'], 'Imagen ilustrativa de ' + t['nombre'], '(max-width: 900px) 92vw, 460px', True)}</div><figcaption>Imagen ilustrativa.{' Sus trabajos reales están abajo.' if fotos else ''}</figcaption></figure>
   </div>
  </div>
 </section>

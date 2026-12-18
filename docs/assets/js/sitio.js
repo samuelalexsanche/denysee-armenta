@@ -114,21 +114,48 @@
     });
   });
 
-  /* --- Fotos ampliadas --------------------------------------------------- */
+  /* --- Fotos ampliadas, con anterior y siguiente ------------------------------ */
   const caja = document.querySelector("dialog.caja-foto");
   if (caja && typeof caja.showModal === "function") {
     const img = caja.querySelector("img");
-    document.querySelectorAll("[data-amplia]").forEach((b) => {
-      b.addEventListener("click", () => {
-        img.src = b.dataset.amplia;
-        img.alt = b.querySelector("img")?.alt || "";
-        caja.showModal();
-        lenis?.stop();
-      });
+    const cuenta = caja.querySelector(".cuenta");
+    const fotos = [...document.querySelectorAll("[data-amplia]")];
+    let actual = 0;
+    const mostrar = (i) => {
+      actual = (i + fotos.length) % fotos.length;
+      const b = fotos[actual];
+      img.src = b.dataset.amplia;
+      img.alt = b.querySelector("img")?.alt || "";
+      if (cuenta) cuenta.textContent = `${actual + 1} de ${fotos.length}`;
+    };
+    fotos.forEach((b, i) => b.addEventListener("click", () => { mostrar(i); caja.showModal(); lenis?.stop(); }));
+    caja.querySelectorAll("[data-paso]").forEach((b) => b.addEventListener("click", () => mostrar(actual + Number(b.dataset.paso))));
+    caja.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") mostrar(actual + 1);
+      if (e.key === "ArrowLeft") mostrar(actual - 1);
+    });
+    let inicioX = null;
+    img.addEventListener("pointerdown", (e) => { inicioX = e.clientX; });
+    img.addEventListener("pointerup", (e) => {
+      if (inicioX === null) return;
+      const dx = e.clientX - inicioX; inicioX = null;
+      if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
     });
     caja.addEventListener("close", () => lenis?.start());
     caja.addEventListener("click", (e) => { if (e.target === caja) caja.close(); });
   }
+
+  /* --- Ver todos los trabajos ---------------------------------------------- */
+  document.querySelectorAll("[data-ver-todos]").forEach((b) => {
+    const rejilla = document.getElementById(b.getAttribute("aria-controls"));
+    const total = rejilla.children.length;
+    b.addEventListener("click", () => {
+      const recortada = rejilla.classList.toggle("recortada");
+      b.setAttribute("aria-expanded", String(!recortada));
+      b.textContent = recortada ? `Ver los ${total} trabajos` : "Ver menos";
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
 
   /* --- Movimiento ---------------------------------------------------------- */
   const sinMovimiento = () => raiz.classList.remove("anima");

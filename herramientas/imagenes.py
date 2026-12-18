@@ -75,3 +75,15 @@ for lado, nombre in ((180, "apple-touch-icon.png"), (32, "favicon-32.png"), (512
 
 (RAIZ / "herramientas" / "inventario.json").write_text(json.dumps(inventario, indent=1))
 print({k: len(v) for k, v in inventario.items()})
+
+# Imágenes ilustrativas de cada tratamiento (generadas con Kie, en generadas/; no son resultados).
+GENERADAS = RAIZ / "generadas"
+ilustrativas = {}
+for f in sorted(GENERADAS.glob("*.jpg")):
+    im = Image.open(f).convert("RGB")
+    a = webp(im, SALIDA / "tratamientos" / f"{f.stem}-480.webp", 600)
+    b = webp(im, SALIDA / "tratamientos" / f"{f.stem}-960.webp", 1152)
+    ilustrativas[f.stem] = {"chico": list(a), "grande": list(b)}
+inventario["ilustrativas"] = ilustrativas
+(RAIZ / "herramientas" / "inventario.json").write_text(json.dumps(inventario, indent=1))
+print("ilustrativas:", len(ilustrativas))

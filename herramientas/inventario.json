@@ -788,5 +788,237 @@
     600
    ]
   }
- ]
+ ],
+ "ilustrativas": {
+  "armonizacion-facial": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "botox": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "bruxismo": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "eliminacion-de-lunares": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "enzimas-lipo-sin-cirugia": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "foxy-eyes": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "hialuronidasa": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "hifu": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "hilos-tensores-pdo": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "hiperhidrosis": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "marcaje-mandibular": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "modelado-de-menton": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "pdrn-de-salmon": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "plla-incube": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "proyeccion-de-pomulos": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "relleno-de-gluteos": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "relleno-de-lineas-de-expresion": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "relleno-de-ojeras": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "relleno-de-surco-nasogeniano": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "rinomodelacion": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "russian-lips": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "sculptra": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  },
+  "sonrisa-gingival": {
+   "chico": [
+    467,
+    600
+   ],
+   "grande": [
+    896,
+    1152
+   ]
+  }
+ }
 }
