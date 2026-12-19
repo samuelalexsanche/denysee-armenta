@@ -1,4 +1,4 @@
-# Las páginas llevan noindex hasta que el sitio tenga su cédula profesional.
+# Las páginas llevan noindex hasta abrir el sitio a Google.
 User-agent: *
 Allow: /
 

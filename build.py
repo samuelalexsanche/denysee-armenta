@@ -1,6 +1,6 @@
 """Genera el sitio de Denysee Armenta · Medicina Estética en docs/ (HTML estático).
 
-    python3 build.py                 su dominio, con noindex (hasta tener su cédula profesional)
+    python3 build.py                 su dominio, con noindex
     INDEXAR=1 python3 build.py       su dominio, abierto a Google
 
 El contenido de cada tratamiento sale de contenido/tratamientos/*.md: es su información,
@@ -303,7 +303,7 @@ def pie():
    </div>
   </div>
   <div class="pie-legal">
-   <span>{e(NEGOCIO)}. <span class="pendiente">PENDIENTE: universidad y número de cédula profesional</span></span>
+   <span>{e(NEGOCIO)}</span>
    <a href="{url('aviso-de-privacidad/')}">Aviso de privacidad</a>
   </div>
  </div>
@@ -498,12 +498,11 @@ def pagina_inicio():
 
 <section class="seccion oscuro sobre" aria-labelledby="titulo-sobre">
  <div class="contenedor sobre-rejilla">
-  <div class="retrato" data-profundidad>{svg('monograma', 'marca-mono')}<span class="pendiente">PENDIENTE: foto de Denysee</span></div>
+  <div class="retrato" data-profundidad>{svg('monograma', 'marca-mono')}</div>
   <div>
    <h2 class="titulo-seccion" id="titulo-sobre" data-revela>Te atiende <em>Denysee Armenta</em></h2>
    <p class="entrada tenue" style="margin-top:1.4rem" data-revela>Medicina estética en un consultorio pequeño de Jardines del Bosque, en Guadalajara. Su forma de trabajar cabe en su frase: {e(FRASE)}</p>
    <p class="tenue" data-revela>Resultados naturales, productos de marca y precios dichos desde el principio. Cada paciente recibe las indicaciones de su cita y de sus cuidados.</p>
-   <div class="credenciales"><span class="pendiente">PENDIENTE: título y universidad</span><span class="pendiente">PENDIENTE: cédula profesional</span></div>
   </div>
  </div>
 </section>
@@ -778,7 +777,7 @@ def archivos_raiz(rutas):
     if INDEXAR:
         robots = f"User-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
     else:
-        robots = f"# Las páginas llevan noindex hasta que el sitio tenga su cédula profesional.\nUser-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
+        robots = f"# Las páginas llevan noindex hasta abrir el sitio a Google.\nUser-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
     (DOCS / "robots.txt").write_text(robots)
     # Dominio propio en GitHub Pages: sin este archivo, cada publicación lo quitaría.
     if BASE == "/":
