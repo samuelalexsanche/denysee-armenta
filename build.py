@@ -21,14 +21,16 @@ HOY = date(2026, 12, 18).isoformat()
 
 NEGOCIO = "Denysee Armenta · Medicina Estética"
 TELEFONO_VISIBLE = "33 1530 8941"
+# Verificación del dominio en su portafolio de Meta (19-dic-2026).
+VERIFICACION_META = "rxr1p3l19p88n21e7tdu25azovtno4"
 CORREO = "contacto@denyseearmenta.com"  # reenvía al Gmail de Alex (Email Routing, 18-dic)
 TELEFONO_E164 = "+523315308941"
 WHATSAPP = "523315308941"  # PENDIENTE: confirmar que es su WhatsApp (Facebook lo muestra como 331-530-8941)
-DIRECCION = {"calle": "Av. Paseo de la Arboleda 1055", "colonia": "Col. Jardines del Bosque",
+DIRECCION = {"calle": "Av. Paseo de la Arboleda 1055", "colonia": "Col. Jardines del Bosque Norte",
              "ciudad": "Guadalajara", "estado": "Jalisco", "pais": "MX"}
 FACEBOOK = "https://www.facebook.com/denyseearmentamedicinaestetica"
 INSTAGRAM = "https://www.instagram.com/denyseearmenta_medicina/"
-CONSULTA_MAPA = "Av. Paseo de la Arboleda 1055, Jardines del Bosque, Guadalajara, Jalisco"
+CONSULTA_MAPA = "Av. Paseo de la Arboleda 1055, Jardines del Bosque Norte, Guadalajara, Jalisco"
 MAPA_EMBED = "https://www.google.com/maps?q=" + CONSULTA_MAPA.replace(" ", "+") + "&output=embed"
 MAPA_LINK = "https://www.google.com/maps/search/?api=1&query=" + CONSULTA_MAPA.replace(" ", "+")
 FRASE = "La belleza está en ti, yo solo la resalto."
@@ -227,6 +229,7 @@ def cabeza(titulo, descripcion, ruta, jsonld, tema="claro", imagen="og.jpg"):
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descripcion)}">
 <meta name="robots" content="{robots}">
+<meta name="facebook-domain-verification" content="{VERIFICACION_META}">
 <link rel="canonical" href="{absoluta(ruta)}">
 <meta name="theme-color" content="#0d1730">
 <meta property="og:type" content="website">
@@ -508,7 +511,7 @@ def pagina_inicio():
   <div class="retrato" data-profundidad>{svg('monograma', 'marca-mono')}</div>
   <div>
    <h2 class="titulo-seccion" id="titulo-sobre" data-revela>Te atiende <em>Denysee Armenta</em></h2>
-   <p class="entrada tenue" style="margin-top:1.4rem" data-revela>Medicina estética en un consultorio pequeño de Jardines del Bosque, en Guadalajara. Su forma de trabajar cabe en su frase: {e(FRASE)}</p>
+   <p class="entrada tenue" style="margin-top:1.4rem" data-revela>Medicina estética en un consultorio pequeño de Jardines del Bosque Norte, en Guadalajara. Su forma de trabajar cabe en su frase: {e(FRASE)}</p>
    <p class="tenue" data-revela>Resultados naturales, productos de marca y precios dichos desde el principio. Cada paciente recibe las indicaciones de su cita y de sus cuidados.</p>
   </div>
  </div>
@@ -536,7 +539,7 @@ def pagina_inicio():
 <section class="seccion ubicacion" id="ubicacion" aria-labelledby="titulo-ubicacion">
  <div class="contenedor ubica-rejilla">
   <div>
-   <h2 class="titulo-seccion" id="titulo-ubicacion" data-revela>Consultorio en <em>Jardines del Bosque</em></h2>
+   <h2 class="titulo-seccion" id="titulo-ubicacion" data-revela>Consultorio en <em>Jardines del Bosque Norte</em></h2>
    <address>{e(DIRECCION['calle'])}<br>{e(DIRECCION['colonia'])}<br>{e(DIRECCION['ciudad'])}, {e(DIRECCION['estado'])}</address>
    <dl class="datos">
     <div><dt>Estacionamiento</dt><dd>7 cajones a disponibilidad. Si están ocupados, puedes quedarte sobre la avenida.</dd></div>
