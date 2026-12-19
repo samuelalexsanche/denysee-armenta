@@ -1,4 +1,3 @@
-# Las páginas llevan noindex hasta abrir el sitio a Google.
 User-agent: *
 Allow: /
 

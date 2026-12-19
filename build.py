@@ -1,7 +1,7 @@
 """Genera el sitio de Denysee Armenta · Medicina Estética en docs/ (HTML estático).
 
-    python3 build.py                 su dominio, con noindex
-    INDEXAR=1 python3 build.py       su dominio, abierto a Google
+    python3 build.py                 su dominio, abierto a Google (desde el 18-dic, Alex)
+    INDEXAR=0 python3 build.py       su dominio, oculto para Google (noindex)
 
 El contenido de cada tratamiento sale de contenido/tratamientos/*.md: es su información,
 verificada contra sus mensajes (cifras incluidas). Aquí no se escribe ningún dato nuevo."""
@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent
 DOCS = RAIZ / "docs"
 SITIO = os.environ.get("SITIO", "https://denyseearmenta.com").rstrip("/")
 BASE = os.environ.get("BASE", "/")
-INDEXAR = os.environ.get("INDEXAR") == "1"
+INDEXAR = os.environ.get("INDEXAR", "1") == "1"
 HOY = date(2026, 12, 18).isoformat()
 
 NEGOCIO = "Denysee Armenta · Medicina Estética"
