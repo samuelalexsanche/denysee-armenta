@@ -21,6 +21,7 @@ HOY = date(2026, 12, 18).isoformat()
 
 NEGOCIO = "Denysee Armenta · Medicina Estética"
 TELEFONO_VISIBLE = "33 1530 8941"
+CORREO = "contacto@denyseearmenta.com"  # reenvía al Gmail de Alex (Email Routing, 18-dic)
 TELEFONO_E164 = "+523315308941"
 WHATSAPP = "523315308941"  # PENDIENTE: confirmar que es su WhatsApp (Facebook lo muestra como 331-530-8941)
 DIRECCION = {"calle": "Av. Paseo de la Arboleda 1055", "colonia": "Col. Jardines del Bosque",
@@ -752,17 +753,87 @@ def pagina_agenda():
 
 
 def pagina_aviso():
-    jsonld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Aviso de privacidad", "url": absoluta("aviso-de-privacidad/")}
+    # Redactado el 19-dic-2026 a pedido de Alex, con los datos que ya publica el sitio. Base para
+    # que ella lo revise; no sustituye asesoría legal.
+    jsonld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Aviso de privacidad",
+              "url": absoluta("aviso-de-privacidad/"), "dateModified": "2026-12-19"}
+    domicilio = f"{DIRECCION['calle']}, {DIRECCION['colonia']}, {DIRECCION['ciudad']}, {DIRECCION['estado']}, México"
+    correo = f'<a href="mailto:{CORREO}">{CORREO}</a>'
     cuerpo = f"""{cabecera()}
 <main id="contenido">
 <section class="cabeza-pagina"><div class="contenedor estrecho">
  <h1>Aviso de privacidad</h1>
- <p class="entrada" style="margin-top:1.2rem"><span class="pendiente">PENDIENTE: el aviso de privacidad de Denysee Armenta</span></p>
- <p class="suave" style="margin-top:1.2rem">Este sitio no tiene formularios: el contacto es por WhatsApp. El aviso de privacidad del consultorio se publicará aquí.</p>
+ <p class="entrada">Cómo cuidamos los datos que nos compartes cuando nos escribes, agendas o te atiendes en el consultorio.</p>
+ <p class="suave" style="margin-top:1rem">Última actualización: 19 de diciembre de 2026.</p>
+</div></section>
+
+<section class="seccion" style="padding-top:0"><div class="contenedor estrecho">
+ <article class="qa">
+  <h2>Quién es responsable de tus datos</h2>
+  <p>Denysee Armenta, que atiende con el nombre comercial {e(NEGOCIO)}, con domicilio en {e(domicilio)}, es responsable del uso y la protección de tus datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+  <p>Para cualquier tema de este aviso puedes escribir a {correo} o al WhatsApp <a href="{wa()}">{e(TELEFONO_VISIBLE)}</a>.</p>
+
+  <h2>Qué datos recabamos</h2>
+  <ul>
+   <li><strong>De identificación y contacto:</strong> nombre, teléfono y número de WhatsApp, y edad o fecha de nacimiento.</li>
+   <li><strong>De salud:</strong> antecedentes médicos, alergias, medicamentos que tomas, embarazo o lactancia, tratamientos estéticos previos y lo que nos cuentes sobre cómo te sientes después de un procedimiento.</li>
+   <li><strong>Fotografías</strong> de la zona tratada, antes y después, para tu expediente y tu seguimiento.</li>
+   <li><strong>De pago:</strong> los comprobantes de transferencia del anticipo o del tratamiento, con el nombre de quien paga, el banco, el monto y la fecha.</li>
+  </ul>
+  <p>Los recabamos cuando nos escribes por WhatsApp, cuando agendas y durante tu consulta.</p>
+
+  <h2>Para qué los usamos</h2>
+  <p>Para atenderte, que es lo necesario:</p>
+  <ul>
+   <li>Responder tus preguntas sobre tratamientos, precios y disponibilidad.</li>
+   <li>Agendar, confirmar y, si hace falta, cambiar tus citas.</li>
+   <li>Valorar si un tratamiento es adecuado para ti y realizarlo de forma segura.</li>
+   <li>Integrar y conservar tu expediente.</li>
+   <li>Enviarte las indicaciones de antes y después de tu cita, y darte seguimiento.</li>
+   <li>Registrar y confirmar tus pagos y anticipos.</li>
+  </ul>
+  <p>Y, solo si estás de acuerdo, para:</p>
+  <ul>
+   <li>Publicar fotografías de tus resultados en este sitio y en nuestras redes sociales. Siempre te pediremos tu autorización antes.</li>
+   <li>Enviarte promociones y novedades del consultorio.</li>
+  </ul>
+  <p>Puedes negarte a estos dos usos en cualquier momento, por WhatsApp o por correo, y tu atención no cambia en nada.</p>
+
+  <h2>Tus datos de salud</h2>
+  <p>Son datos sensibles. Te pediremos tu consentimiento expreso para tratarlos, los usamos solo para atenderte y los conoce únicamente quien participa en tu atención.</p>
+
+  <h2>Con quién los compartimos</h2>
+  <p>No vendemos tus datos ni los compartimos con nadie para sus propios fines. Solo los compartiríamos sin tu consentimiento en los casos que permite la ley, por ejemplo, si lo requiere una autoridad competente.</p>
+  <p>Para atenderte nos apoyamos en proveedores que tratan tus datos por cuenta nuestra y siguiendo nuestras instrucciones: servicios de mensajería, almacenamiento en la nube y herramientas tecnológicas que nos ayudan a responder y dar seguimiento a tus mensajes. Cuando nos escribes por WhatsApp, esa plataforma también trata tus datos conforme a sus propias políticas.</p>
+
+  <h2>Tus derechos y cómo ejercerlos</h2>
+  <p>Puedes pedirnos saber qué datos tenemos de ti, corregirlos si están mal, que los eliminemos u oponerte a que los usemos para un fin específico. También puedes retirar tu consentimiento.</p>
+  <p>Escríbenos a {correo} con:</p>
+  <ul>
+   <li>Tu nombre y un medio para responderte.</li>
+   <li>Una identificación oficial, o la de quien te represente junto con el documento que lo acredite.</li>
+   <li>Qué quieres hacer y con qué datos.</li>
+   <li>Cualquier dato que nos ayude a localizar tu información.</li>
+  </ul>
+  <p>Te responderemos en los plazos que marca la ley. Aunque nos pidas eliminarlos, algunos datos de tu expediente podemos estar obligados a conservarlos por las disposiciones que aplican a la atención médica.</p>
+  <p>Para dejar de recibir promociones basta con escribirnos por WhatsApp «ya no quiero promociones».</p>
+
+  <h2>Cuánto tiempo los guardamos</h2>
+  <p>El tiempo necesario para lo que se describe en este aviso y el que exijan las disposiciones aplicables, como las del expediente. Después los eliminamos de forma segura.</p>
+
+  <h2>Este sitio web</h2>
+  <p>denyseearmenta.com no tiene formularios ni cuentas de usuario y no usa cookies propias ni herramientas de analítica. Se aloja en GitHub Pages, que registra datos técnicos de cada visita, como la dirección IP, para operar el servicio. Las animaciones se cargan desde servicios públicos de distribución de archivos (cdnjs y jsDelivr), que también reciben tu dirección IP. Si abres el mapa del consultorio, se carga contenido de Google Maps, que puede usar sus propias cookies.</p>
+
+  <h2>Cambios a este aviso</h2>
+  <p>Si cambiamos este aviso, lo publicaremos en esta misma página con su nueva fecha.</p>
+  <p>Si consideras que no atendimos tus derechos, puedes acudir a la autoridad en materia de protección de datos personales.</p>
+ </article>
 </div></section>
 </main>
 """
-    return cabeza("Aviso de privacidad | Denysee Armenta", "Aviso de privacidad de Denysee Armenta · Medicina Estética.", "aviso-de-privacidad/", jsonld) + cuerpo + pie()
+    return cabeza("Aviso de privacidad | Denysee Armenta",
+                  "Cómo Denysee Armenta · Medicina Estética recaba, usa y protege tus datos personales y de salud, y cómo ejercer tus derechos.",
+                  "aviso-de-privacidad/", jsonld) + cuerpo + pie()
 
 
 def pagina_404():
