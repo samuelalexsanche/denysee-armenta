@@ -1,7 +1,7 @@
 """Genera el sitio de Denysee Armenta · Medicina Estética en docs/ (HTML estático).
 
-    python3 build.py                 vista previa en GitHub Pages (noindex)
-    SITIO=https://su-dominio.mx BASE=/ INDEXAR=1 python3 build.py   para su dominio
+    python3 build.py                 su dominio, con noindex (hasta tener su cédula profesional)
+    INDEXAR=1 python3 build.py       su dominio, abierto a Google
 
 El contenido de cada tratamiento sale de contenido/tratamientos/*.md: es su información,
 verificada contra sus mensajes (cifras incluidas). Aquí no se escribe ningún dato nuevo."""
@@ -14,8 +14,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 DOCS = RAIZ / "docs"
-SITIO = os.environ.get("SITIO", "https://samuelalexsanche.github.io/denysee-armenta").rstrip("/")
-BASE = os.environ.get("BASE", "/denysee-armenta/")
+SITIO = os.environ.get("SITIO", "https://denyseearmenta.com").rstrip("/")
+BASE = os.environ.get("BASE", "/")
 INDEXAR = os.environ.get("INDEXAR") == "1"
 HOY = date(2026, 12, 18).isoformat()
 
@@ -778,8 +778,11 @@ def archivos_raiz(rutas):
     if INDEXAR:
         robots = f"User-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
     else:
-        robots = f"# Vista previa: las páginas llevan noindex hasta pasar a su dominio.\nUser-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
+        robots = f"# Las páginas llevan noindex hasta que el sitio tenga su cédula profesional.\nUser-agent: *\nAllow: /\n\nSitemap: {absoluta('sitemap.xml')}\n"
     (DOCS / "robots.txt").write_text(robots)
+    # Dominio propio en GitHub Pages: sin este archivo, cada publicación lo quitaría.
+    if BASE == "/":
+        (DOCS / "CNAME").write_text(SITIO.split("://", 1)[1] + "\n")
     urls = "".join(f"<url><loc>{absoluta(r)}</loc><lastmod>{HOY}</lastmod></url>" for r in rutas)
     (DOCS / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     lineas = [f"# {NEGOCIO}", "", f"> Medicina estética en Guadalajara, Jalisco. {DIRECCION['calle']}, {DIRECCION['colonia']}. "
@@ -823,7 +826,7 @@ def main():
     escribir("aviso-de-privacidad/index.html", pagina_aviso())
     escribir("404.html", pagina_404())
     archivos_raiz(rutas)
-    print(f"{len(rutas) + 2} páginas en docs/ · base {BASE} · {'se indexa' if INDEXAR else 'noindex (vista previa)'}")
+    print(f"{len(rutas) + 2} páginas en docs/ · base {BASE} · {'se indexa' if INDEXAR else 'noindex'}")
 
 
 if __name__ == "__main__":

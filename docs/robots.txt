@@ -1,5 +1,5 @@
-# Vista previa: las páginas llevan noindex hasta pasar a su dominio.
+# Las páginas llevan noindex hasta que el sitio tenga su cédula profesional.
 User-agent: *
 Allow: /
 
-Sitemap: https://samuelalexsanche.github.io/denysee-armenta/sitemap.xml
+Sitemap: https://denyseearmenta.com/sitemap.xml
