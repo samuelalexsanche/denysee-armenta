@@ -335,6 +335,12 @@ def entidad():
                     "addressLocality": DIRECCION["ciudad"], "addressRegion": DIRECCION["estado"], "addressCountry": DIRECCION["pais"]},
         "areaServed": {"@type": "City", "name": "Guadalajara"},
         "currenciesAccepted": "MXN",
+        # Consultorio (Alex, 18-dic): lunes a viernes de 9 a 20 h, sábado de 9 a 14 h.
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+             "opens": "09:00", "closes": "20:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"},
+        ],
         "sameAs": [FACEBOOK, INSTAGRAM],
     }
 
@@ -534,7 +540,7 @@ def pagina_inicio():
    <dl class="datos">
     <div><dt>Estacionamiento</dt><dd>7 cajones a disponibilidad. Si están ocupados, puedes quedarte sobre la avenida.</dd></div>
     <div><dt>WhatsApp</dt><dd><a href="{wa()}" data-cta="ubicacion">{e(TELEFONO_VISIBLE)}</a></dd></div>
-    <div><dt>Horario del consultorio</dt><dd>De 9:00 a. m. a 8:00 p. m.</dd></div>
+    <div><dt>Horario del consultorio</dt><dd>Lunes a viernes, de 9:00 a. m. a 8:00 p. m.<br>Sábado, de 9:00 a. m. a 2:00 p. m.</dd></div>
    </dl>
    <p style="margin-top:1.8rem"><a class="enlace-flecha" href="{MAPA_LINK}" target="_blank" rel="noopener">Abrir en Google Maps{ICONO['flecha']}</a></p>
   </div>
@@ -785,6 +791,7 @@ def archivos_raiz(rutas):
     urls = "".join(f"<url><loc>{absoluta(r)}</loc><lastmod>{HOY}</lastmod></url>" for r in rutas)
     (DOCS / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     lineas = [f"# {NEGOCIO}", "", f"> Medicina estética en Guadalajara, Jalisco. {DIRECCION['calle']}, {DIRECCION['colonia']}. "
+              f"Consultorio: lunes a viernes de 9:00 a 20:00 y sábado de 9:00 a 14:00. "
               f"Citas por WhatsApp ({TELEFONO_VISIBLE}); se apartan con $500 que se descuentan del total.", "",
               "## Tratamientos y precios (MXN)", ""]
     for c, n, _ in CATEGORIAS:
