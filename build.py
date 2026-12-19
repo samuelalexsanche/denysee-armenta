@@ -534,7 +534,7 @@ def pagina_inicio():
    <dl class="datos">
     <div><dt>Estacionamiento</dt><dd>7 cajones a disponibilidad. Si están ocupados, puedes quedarte sobre la avenida.</dd></div>
     <div><dt>WhatsApp</dt><dd><a href="{wa()}" data-cta="ubicacion">{e(TELEFONO_VISIBLE)}</a></dd></div>
-    <div><dt>Horario</dt><dd><span class="pendiente">PENDIENTE: horario de atención</span></dd></div>
+    <div><dt>Horario del consultorio</dt><dd>De 9:00 a. m. a 8:00 p. m.</dd></div>
    </dl>
    <p style="margin-top:1.8rem"><a class="enlace-flecha" href="{MAPA_LINK}" target="_blank" rel="noopener">Abrir en Google Maps{ICONO['flecha']}</a></p>
   </div>
