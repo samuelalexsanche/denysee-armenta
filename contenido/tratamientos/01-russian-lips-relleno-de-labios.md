@@ -8,11 +8,11 @@ de pato".
 
 ## ¿Cuánto cuesta el Russian Lips o el relleno de labios?
 
-El Russian Lips cuesta $1,999. Es un filler de 1.1 ml de ácido hialurónico marca Celosome VIP.
+El Russian Lips cuesta $1,999. Es un filler de 1.1 ml de ácido hialurónico marca Derma Evolution.
 
 ## ¿Qué ácido hialurónico y qué marca se usa en los labios?
 
-En el Russian Lips se usa ácido hialurónico de la más alta calidad, marca Celosome VIP, en un
+En el Russian Lips se usa ácido hialurónico de la más alta calidad, marca Derma Evolution, en un
 filler de 1.1 ml.
 
 ## ¿Cuánto dura el relleno de labios y cuándo se ve el resultado?
