@@ -41,7 +41,7 @@ OMITIR = ["Da una mejoría del 80 al 90% en secuelas de acné."]
 
 CATEGORIAS = [
     ("rellenos", "Rellenos con ácido hialurónico",
-     "Labios, nariz, mentón, pómulos, mandíbula, ojeras y surcos, con ácido hialurónico de marca: Derma Evolution, Celosome VIP, Juvéderm, Juvéderm Voluma y Restylane."),
+     "Labios, nariz, mentón, pómulos, mandíbula, ojeras y surcos, con ácido hialurónico de marca: Celosome VIP, Juvéderm, Juvéderm Voluma y Restylane."),
     ("toxina", "Toxina botulínica",
      "Líneas de expresión, sonrisa gingival, bruxismo, foxy eyes e hiperhidrosis, con toxina botulínica marca Botox."),
     ("piel", "Firmeza y calidad de la piel",
@@ -54,7 +54,7 @@ CATEGORIAS = [
 # breve (de su propia descripción), nombre en el mensaje de WhatsApp
 T = [
     ("russian-lips", "01-russian-lips-relleno-de-labios", "Russian Lips", "rellenos", "russian-lips",
-     "$1,999", "1.1 ml de Derma Evolution", 1999,
+     "$1,999", "1.1 ml de Celosome VIP", 1999,
      "Relleno de labios con técnica rusa: evita que se proyecten hacia adelante, la conocida boca de pato.", "Russian Lips"),
     ("rinomodelacion", "02-rinomodelacion-nariz-sin-cirugia", "Rinomodelación", "rellenos", "rinomodelacion",
      "$2,999", "1.0 ml de Juvéderm", 2999,
@@ -421,7 +421,7 @@ def pagina_inicio():
         f'<img src="{caso_src(c, "despues", 600)}" width="600" height="300" loading="lazy" decoding="async" alt=""></button>'
         for i, c in enumerate(casos))
 
-    marcas = ["Juvéderm", "Juvéderm Voluma", "Restylane", "Derma Evolution", "Celosome VIP", "Botox", "Sculptra", "PLLA Incube", "Rejuran", "Kiara Reju", "Derma Corpus", "HA 1.5"]
+    marcas = ["Juvéderm", "Juvéderm Voluma", "Restylane", "Celosome VIP", "Botox", "Sculptra", "PLLA Incube", "Rejuran", "Kiara Reju", "Derma Corpus", "HA 1.5"]
     agenda_q = leer_md("50-como-agendar-y-el-apartado")[1]
     reglas_q = leer_md("51-reglas-de-la-cita")[1]
     preguntas = agenda_q + reglas_q + [
@@ -492,7 +492,7 @@ def pagina_inicio():
      <button type="button" data-vista-boton="despues" aria-pressed="false">Después</button>
     </div>
     <div class="casos">{botones_casos}</div>
-    <p class="nota">Russian Lips: $1,999, 1.1 ml de Derma Evolution, resultado inmediato. <a href="{url('tratamientos/russian-lips/')}">Más casos de labios</a></p>
+    <p class="nota">Russian Lips: $1,999, 1.1 ml de Celosome VIP, resultado inmediato. <a href="{url('tratamientos/russian-lips/')}">Más casos de labios</a></p>
    </div>
   </div>
  </div>
